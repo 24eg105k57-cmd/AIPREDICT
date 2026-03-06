@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Prediction Result</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+.container{
+    max-width:900px;
+    margin:50px auto;
+    padding:40px;
+    background:rgba(255,255,255,0.05);
+    border-radius:25px;
+    backdrop-filter:blur(20px);
+}
+
+.high{color:#ff4d6d;}
+.medium{color:#ffa500;}
+.low{color:#00ffb3;}
+
+.card{
+    padding:30px;
+    background:rgba(255,255,255,0.07);
+    border-radius:20px;
+    margin-top:20px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:12px 25px;
+    border-radius:30px;
+    background:linear-gradient(to right,#00f5ff,#00ffb3);
+    text-decoration:none;
+    color:black;
+    font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>AI Performance Report</h2>
+<div class="card">
+<h3 id="riskTitle"></h3>
+<p id="probability"></p>
+<p id="confidence"></p>
+
+<h4>Detailed Analysis</h4>
+<div id="analysis"></div>
+
+<h4>Recommended Actions</h4>
+<ul id="suggestions"></ul>
+</div>
+
+<a href="student_form.html" class="btn">Analyze Another Student</a>
+</div>
+
+<script>
+
+const p = new URLSearchParams(window.location.search);
+
+let name = p.get("name");
+let marks = +p.get("marks");
+let attendance = +p.get("attendance");
+let assignment = +p.get("assignment");
+let lab = +p.get("lab");
+let behavior = +p.get("behavior");
+let participation = +p.get("participation");
+let study = +p.get("study");
+
+/* Academic Index */
+let academicScore =
+(marks*0.4) +
+(attendance*0.25) +
+(assignment*0.2) +
+(lab*4);
+
+/* Engagement Index */
+let engagementScore =
+(behavior*10) +
+(participation*10) +
+(study*5);
+
+let totalScore = academicScore + engagementScore;
+
+/* Risk Probability */
+let riskProbability = 100 - (totalScore/3);
+if(riskProbability < 5) riskProbability = 5;
+if(riskProbability > 95) riskProbability = 95;
+
+let riskLevel = "";
+let riskClass = "";
+
+if(riskProbability > 60){
+    riskLevel = "High Risk ⚠";
+    riskClass = "high";
+}
+else if(riskProbability > 35){
+    riskLevel = "Medium Risk ⚡";
+    riskClass = "medium";
+}
+else{
+    riskLevel = "Low Risk ✅";
+    riskClass = "low";
+}
+
+document.getElementById("riskTitle").innerHTML =
+"Student: <b>"+name+"</b><br>Risk Level: <span class='"+riskClass+"'>"+riskLevel+"</span>";
+
+document.getElementById("probability").innerHTML =
+"Risk Probability: <b>"+Math.round(riskProbability)+"%</b>";
+
+document.getElementById("confidence").innerHTML =
+"Model Confidence Score: <b>"+Math.round(100-riskProbability)+"%</b>";
+
+let analysis = "";
+let suggestions = [];
+
+if(marks < 50){ analysis+="📉 Low academic marks detected.<br>"; suggestions.push("Attend subject-specific tutoring."); }
+if(attendance < 75){ analysis+="⚠ Attendance below 75%.<br>"; suggestions.push("Improve class attendance consistency."); }
+if(assignment < 60){ analysis+="📝 Assignment submission inconsistent.<br>"; suggestions.push("Ensure timely assignment completion."); }
+if(lab < 5){ analysis+="🔬 Weak practical performance.<br>"; suggestions.push("Increase lab participation."); }
+if(behavior == 1){ analysis+="🚩 Behavioral concerns.<br>"; suggestions.push("Consider mentoring or counseling."); }
+if(participation == 1){ analysis+="🙋 Low classroom engagement.<br>"; suggestions.push("Encourage active class involvement."); }
+if(study < 2){ analysis+="⏳ Insufficient daily study hours.<br>"; suggestions.push("Maintain 2-3 hours of daily study."); }
+
+if(suggestions.length === 0){
+analysis="Student performance is stable across all parameters.";
+suggestions.push("Continue maintaining current progress.");
+}
+
+document.getElementById("analysis").innerHTML = analysis;
+
+let list = document.getElementById("suggestions");
+suggestions.forEach(item=>{
+let li=document.createElement("li");
+li.textContent=item;
+list.appendChild(li);
+});
+
+</script>
+
+</body>
+</html>

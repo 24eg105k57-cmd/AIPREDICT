@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EduPredict AI Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #111827;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #22d3ee;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+}
+
+.navbar ul li a:hover {
+    color: #22d3ee;
+}
+
+/* CONTAINER */
+.container {
+    padding: 40px;
+    text-align: center;
+}
+
+/* STAT CARDS */
+.grid {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    padding: 20px;
+    border-radius: 12px;
+    width: 220px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.high { background: #ef4444; }
+.medium { background: #f59e0b; }
+.low { background: #10b981; }
+
+/* CHART SECTION */
+.chart-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.chart-box {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 15px;
+    width: 400px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">EduPredict AI</div>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Predict</a></li>
+        <li><a href="#">Dashboard</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <h2>AI Risk Analytics Dashboard</h2>
+
+    <div class="grid">
+        <div class="stat-card high">
+            <h3>High Risk</h3>
+            <p>12 Students</p>
+        </div>
+
+        <div class="stat-card medium">
+            <h3>Medium Risk</h3>
+            <p>25 Students</p>
+        </div>
+
+        <div class="stat-card low">
+            <h3>Low Risk</h3>
+            <p>40 Students</p>
+        </div>
+    </div>
+
+    <div class="chart-container">
+
+        <div class="chart-box">
+            <h3>Risk Distribution (Bar Chart)</h3>
+            <canvas id="barChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h3>Risk Percentage (Pie Chart)</h3>
+            <canvas id="pieChart"></canvas>
+        </div>
+
+    </div>
+</div>
+
+<script>
+// BAR CHART
+new Chart(document.getElementById("barChart"), {
+    type: "bar",
+    data: {
+        labels: ["High Risk", "Medium Risk", "Low Risk"],
+        datasets: [{
+            label: "Number of Students",
+            data: [12, 25, 40],
+            backgroundColor: ["#ef4444", "#f59e0b", "#10b981"]
+        }]
+    },
+    options: {
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            y: { beginAtZero: true }
+        }
+    }
+});
+
+// PIE CHART
+new Chart(document.getElementById("pieChart"), {
+    type: "pie",
+    data: {
+        labels: ["High", "Medium", "Low"],
+        datasets: [{
+            data: [12, 25, 40],
+            backgroundColor: ["#ef4444", "#f59e0b", "#10b981"]
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

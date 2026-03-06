@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPredict AI - Home</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.05);
+    padding: 18px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 600;
+    background: linear-gradient(to right, #00f5ff, #00ffb3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.8);
+    transition: 0.3s;
+}
+
+.navbar ul li a:hover {
+    color: #00f5ff;
+}
+
+/* HERO */
+.hero {
+    padding: 120px 20px;
+    text-align: center;
+    background: 
+        linear-gradient(rgba(15,32,39,0.85), rgba(44,83,100,0.85)),
+        url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b") center/cover no-repeat;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+.btn-group {
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 10px;
+    background: linear-gradient(to right, #00f5ff, #00ffb3);
+    color: #111;
+    transition: 0.3s;
+}
+
+.btn.secondary {
+    background: linear-gradient(to right, #ff4d6d, #ff758c);
+    color: white;
+}
+
+.btn:hover {
+    transform: scale(1.08);
+}
+
+/* SECTION */
+.section {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.section h2 {
+    margin-bottom: 50px;
+}
+
+/* GRID */
+.grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* CARDS */
+.card {
+    width: 300px;
+    padding: 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: 0.4s;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px rgba(0,245,255,0.3);
+}
+
+/* STATS */
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+}
+
+.stat h3 {
+    font-size: 36px;
+    margin: 0;
+    background: linear-gradient(to right, #00f5ff, #00ffb3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.stat p {
+    margin-top: 5px;
+    opacity: 0.8;
+}
+
+/* DASHBOARD PREVIEW */
+.dashboard-preview {
+    max-width: 900px;
+    margin: 40px auto 0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(0,245,255,0.2);
+}
+
+.dashboard-preview img {
+    width: 100%;
+    display: block;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: rgba(0,0,0,0.3);
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">EduPredict AI</div>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="student_form.html">Predict</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>AI-Based Student Performance Predictor</h1>
+    <p>
+        Early Intervention System that predicts student risk levels using
+        internal marks, attendance, assignments, behavior, and lab performance.
+    </p>
+
+    <div class="btn-group">
+        <a href="student_form.html" class="btn">Start Prediction</a>
+        <a href="dashboard.html" class="btn secondary">View Dashboard</a>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+    <h2>How It Works</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c" alt="">
+            <h3>Data Collection</h3>
+            <p>Enter academic & behavioral data into the AI system.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b" alt="">
+            <h3>AI Analysis</h3>
+            <p>Machine learning model calculates student risk probability.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71" alt="">
+            <h3>Insights Dashboard</h3>
+            <p>Visual charts & reports help teachers take early action.</p>
+        </div>
+    </div>
+</section>
+
+<!-- DASHBOARD PREVIEW -->
+<section class="section">
+    <h2>AI Analytics Dashboard</h2>
+    <div class="dashboard-preview">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71" alt="">
+    </div>
+</section>
+
+<!-- IMPACT -->
+<section class="section">
+    <h2>System Impact</h2>
+    <div class="stats">
+        <div class="stat">
+            <h3>77+</h3>
+            <p>Students Analyzed</p>
+        </div>
+        <div class="stat">
+            <h3>85%</h3>
+            <p>Prediction Accuracy</p>
+        </div>
+        <div class="stat">
+            <h3>3</h3>
+            <p>Risk Categories</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 EduPredict AI | AI-Based Early Intervention System
+</footer>
+
+</body>
+</html>
